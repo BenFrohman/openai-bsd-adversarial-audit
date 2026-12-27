@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Adversarial Lean 4 Semantic Audit of OpenAI's Christmas Day 2026 Birch and Swinnerton-Dyer Formalizations"
+message: "If you use this Lean 4 audit, Truth Gate, or manuscript, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Frohman"
+    given-names: "Benjamin Stanley"
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+repository-code: "https://github.com/BenFrohman/openai-bsd-adversarial-audit"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - Lean 4
+  - Birch and Swinnerton-Dyer conjecture
+  - formal verification
+  - semantic audit
+  - lean4checker
+  - Truth Gate

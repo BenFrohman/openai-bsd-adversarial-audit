@@ -1,0 +1,32 @@
+{
+  "source_repo": "https://github.com/openai/math",
+  "pull_request": "https://github.com/openai/math/pull/11",
+  "commit_sha": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "release_date": "2026-12-25",
+  "challenges": [
+    {
+      "file": "lean/ComparatorChallenges/StrongBSD.lean",
+      "theorem": "OAI.NumberTheory.EllipticCurve.BSD.strong_bsd",
+      "continuation_predicate": "Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s",
+      "assumes_mordell_weil": false,
+      "period_matches_classical": true,
+      "height_matches_bsd_convention": true
+    },
+    {
+      "file": "lean/ComparatorChallenges/FCStrongBSD.lean",
+      "theorem": "WeierstrassCurve.Affine.Rat.strongBSD",
+      "continuation_predicate": "Meromorphic L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s",
+      "assumes_mordell_weil": true,
+      "period_matches_classical": true,
+      "height_matches_bsd_convention": true
+    },
+    {
+      "file": "lean/ComparatorChallenges/NumberFieldBSD.lean",
+      "theorem": "OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer",
+      "continuation_predicate": "AnalyticOnNhd ℂ L {s | 1 < s.re ∨ s = 1} ∧ ∀ s : ℂ, 3/2 < s.re → HasProd (fun v => D.factor v s) (L s)",
+      "assumes_mordell_weil": false,
+      "period_matches_classical": true,
+      "height_matches_bsd_convention": true
+    }
+  ]
+}

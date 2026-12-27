@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Adversarial Lean 4 Semantic Audit of OpenAI's Christmas Day 2026 Birch and Swinnerton-Dyer Formalizations}
+\author{Benjamin Stanley Frohman\\
+\small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
+\small DOI: reserved upon Zenodo deposit}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We conduct an adversarial, kernel-checked Lean~4 semantic audit of the Birch and Swinnerton-Dyer (BSD) challenge specifications published in OpenAI's \texttt{openai/math} repository in Pull Request~\#11 (commit \texttt{5fb5af031f96}, merge commit \texttt{0364b3e06d1c3b91010358658966a9ae79491f15}, dated December~25, 2026). Rather than accepting compiler compilation alone as semantic fidelity, we test the exact Lean specifications of \texttt{StrongBSD.lean}, \texttt{FCStrongBSD.lean}, \texttt{NumberFieldBSD.lean}, and \texttt{BSD.lean} against classical BSD invariants~\cite{birch_swinnerton_dyer_1965,silverman_aec_2009,wiles_bsd_2006}. Our Lean~4.26.0 formalization, externally kernel-replayed via \texttt{lean4checker} using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), establishes four structural soundness results and two explicit continuation-domain obstructions. Specifically: (i) \texttt{StrongBSD.Continues} uniquely pins down the global entire $L$-function; (ii) \texttt{NumberFieldBSD.IsHasseWeilLFunction} uniquely pins down the analytic order and all derivatives at $s=1$; (iii) however, an explicit piecewise counterexample proves that \texttt{NumberFieldBSD.IsHasseWeilLFunction} does \emph{not} imply global meromorphic or entire continuation to $\mathbb{C}$ (nor the Hasse--Weil functional equation); (iv) an explicit single-point perturbation proves that \texttt{FCStrongBSD.HasMeromorphicContinuation} is strictly weaker than \texttt{StrongBSD.Continues}; (v) the two real-period definitions \texttt{StrongBSD.omegaIntegral} and \texttt{FCStrongBSD.realPeriod} agree identically on every real Weierstrass curve; and (vi) the Néron--Tate height pairings in both strong BSD challenges are uniquely determined by their diagonals and match the classical unhalved BSD regulator normalization with no missing factor of $2^r$.
+\end{abstract}
+
+\section{Introduction and Audited Provenance}
+
+In December~2026, OpenAI released a collection of mathematical manuscripts and Lean~4 comparator challenges in \texttt{openai/math}~\cite{openai_math_2026}. Pull Request~\#11 (\emph{Add December 25 mathematics manuscripts and Lean formalizations}, commit \texttt{5fb5af031f96}, merged as \texttt{0364b3e06d1c3b91010358658966a9ae79491f15} on December~27, 2026) added Lean~4 challenge specifications for the strong Birch and Swinnerton-Dyer conjecture~\cite{birch_swinnerton_dyer_1965,tate_1966,gross_zagier_1986,kolyvagin_1990} over $\mathbb{Q}$ and over arbitrary number fields:
+\begin{itemize}
+  \item \texttt{lean/ComparatorChallenges/StrongBSD.lean} (\texttt{OAI.NumberTheory.EllipticCurve.BSD.strong\_bsd}),
+  \item \texttt{lean/ComparatorChallenges/FCStrongBSD.lean} (\texttt{WeierstrassCurve.Affine.Rat.strongBSD}),
+  \item \texttt{lean/ComparatorChallenges/NumberFieldBSD.lean} (\texttt{OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer}),
+  \item \texttt{lean/ComparatorChallenges/BSD.lean} (\texttt{WeierstrassCurve.Affine.Rat.weakBSD}, from the December~19 release).
+\end{itemize}
+
+When a machine-checked proof compiles in Lean~4~\cite{moura_ullrich_2021,mathlib_2020} without \texttt{sorry} or custom axioms, the kernel certifies only that a proof term inhabits the \emph{stated} Lean type. An adversarial audit must therefore examine the specifications themselves for hidden hypotheses, weakened domains, vacuous quantifiers, or normalization discrepancies relative to classical arithmetic geometry~\cite{silverman_aec_2009,cremona_1997,breuil_conrad_diamond_taylor_2001}.
+
+\section{Main Adversarial Audit Theorem}
+
+\begin{theorem}[Adversarial Audit Bundle for OpenAI Dec 25, 2026 BSD Specifications]\label{thm:audit}
+For the continuation predicates, real-period integrals, and height pairings extracted verbatim from \texttt{openai/math} commit \texttt{0364b3e06d1c3b91010358658966a9ae79491f15}:
+(1) Any two entire functions on $\mathbb{C}$ agreeing with a given function on $\operatorname{Re}(s) > 3/2$ are equal everywhere on $\mathbb{C}$.
+(2) Any two functions analytic on $\{s \in \mathbb{C} \mid \operatorname{Re}(s) > 1 \lor s = 1\}$ and agreeing on $\operatorname{Re}(s) > 3/2$ have identical analytic order at $s = 1$ and identical iterated derivatives of all orders at $s = 1$.
+(3) For every entire function $F : \mathbb{C} \to \mathbb{C}$, there exists $L : \mathbb{C} \to \mathbb{C}$ analytic on $\{s \in \mathbb{C} \mid \operatorname{Re}(s) > 1 \lor s = 1\}$ and agreeing with $F$ on $\operatorname{Re}(s) > 3/2$ that is discontinuous at $s = 1/2$, not differentiable on $\mathbb{C}$, and not meromorphic on $\mathbb{C}$.
+(4) For every entire function $F : \mathbb{C} \to \mathbb{C}$, there exists $L : \mathbb{C} \to \mathbb{C}$ meromorphic on $\mathbb{C}$ and agreeing with $F$ on $\operatorname{Re}(s) > 3/2$ such that $L \neq F$ and $L$ is not differentiable on $\mathbb{C}$.
+(5) For every real Weierstrass curve $W$ over $\mathbb{R}$, the fiber-sum real period \texttt{omegaIntegral} equals the square-root period \texttt{realPeriod}.
+(6) On any additive abelian group $M$, any two symmetric $\mathbb{Z}$-bilinear forms whose diagonals realize the limit $\lim_{n \to \infty} 4^{-n} h(2^n P)$ are equal.
+\end{theorem}
+
+\section{Detailed Findings}
+
+\subsection{Strict Hierarchy of Continuation Predicates}
+The three BSD challenge files use three strictly nested continuation predicates:
+\[
+  \text{\texttt{StrongBSDContinues}} \;\subsetneq\; \text{\texttt{HasMeromorphicContinuation}} \;\subsetneq\; \text{\texttt{LocalHasseWeilAnalytic}}.
+\]
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Challenge file & Continuation predicate & Uniquely pins $s=1$? & Certifies global $\mathbb{C}$ continuation? \\
+\midrule
+\texttt{StrongBSD.lean} & \texttt{Differentiable} on $\mathbb{C}$ & Yes (global) & Yes (entire) \\
+\texttt{FCStrongBSD.lean} & \texttt{Meromorphic} on $\mathbb{C}$ & Yes (up to removable) & Meromorphic only; point-perturbation obstruction \\
+\texttt{NumberFieldBSD.lean} & \texttt{AnalyticOnNhd} on $\{\operatorname{Re}>1\}\cup\{1\}$ & Yes (local at $s=1$) & \textbf{No} (explicit non-meromorphic obstruction) \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of $L$-function continuation predicates in \texttt{openai/math} commit \texttt{0364b3e06d1c}.}
+\end{table}
+
+In \texttt{NumberFieldBSD.lean}, \texttt{IsHasseWeilLFunction} requires only \texttt{AnalyticOnNhd} on $\{s \mid 1 < \operatorname{Re}(s) \lor s = 1\}$. Theorem~\ref{thm:audit}(2) confirms via the identity theorem on the convex right half-plane and a small disk around $s=1$ that this domain still uniquely determines \texttt{analyticOrderAt L 1} and every derivative $L^{(n)}(1)$. However, Theorem~\ref{thm:audit}(3) exhibits the explicit counterexample
+\[
+  L(s) = \begin{cases} F(s) & \text{if } \operatorname{Re}(s) > 1/2, \\ F(s) + 1 & \text{if } \operatorname{Re}(s) \le 1/2, \end{cases}
+\]
+which satisfies \texttt{LocalHasseWeilAnalytic F L} while failing continuity, differentiability, and meromorphicity at $s = 1/2$ (and along the entire vertical line $\operatorname{Re}(s) = 1/2$). Consequently, \texttt{NumberFieldBSD.lean} does not certify the Hasse--Weil global meromorphic continuation conjecture or functional equation.
+
+Similarly, Theorem~\ref{thm:audit}(4) shows that \texttt{FCStrongBSD.HasMeromorphicContinuation} admits single-point perturbations such as $L(0) = F(0) + 1$ ($L(s) = F(s)$ for $s \neq 0$), which remain meromorphic on $\mathbb{C}$ yet are neither equal to $F$ nor entire. In addition, \texttt{FCStrongBSD.lean} assumes the Mordell--Weil theorem as a typeclass hypothesis \texttt{[Module.Finite \ensuremath{\mathbb{Z}} E.Point]}, whereas \texttt{StrongBSD.lean} proves it explicitly as the first conjunct.
+
+\subsection{Real Period and Height-Pairing Normalization}
+On any real Weierstrass curve $W / \mathbb{R}$, completing the square yields $(2y + a_1 x + a_3)^2 = 4x^3 + b_2 x^2 + 2b_4 x + b_6 = \Psi_2^2(x)$. Case analysis on the sign of $\Psi_2^2(x)$ proves pointwise that the fiber sum \texttt{omegaDensity W x} in \texttt{StrongBSD.lean} equals $2 (\sqrt{\Psi_2^2(x)})^{-1}$ in \texttt{FCStrongBSD.lean} for every $x \in \mathbb{R}$, including vertical-tangent points where $\Psi_2^2(x) = 0$. Integrating over $\mathbb{R}$ gives \texttt{omegaIntegral W = realPeriod W} identically (Theorem~\ref{thm:audit}(5)).
+
+Finally, for the Néron--Tate height pairing~\cite{silverman_aec_2009,cremona_1997}, both \texttt{StrongBSD.lean} and \texttt{FCStrongBSD.lean} normalize the diagonal by $q(P) = \lim_{n\to\infty} 4^{-n} h_x(2^n P) = 2\hat{h}_{\mathrm{Sil}}(P)$ and polarize by $(q(P+Q) - q(P) - q(Q))/2 = \hat{h}_{\mathrm{Sil}}(P+Q) - \hat{h}_{\mathrm{Sil}}(P) - \hat{h}_{\mathrm{Sil}}(Q)$. Our formalization proves uniqueness of \texttt{IsNeronTatePairing} (Theorem~\ref{thm:audit}(6)), exact polarization compatibility, and agreement with the classical unhalved BSD regulator convention.
+
+\section{Verification and Reproducibility}
+All Lean~4 proofs are checked under \texttt{leanprover/lean4:v4.26.0} with Mathlib~\texttt{v4.26.0}, verified by \texttt{\#print axioms} to depend solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and externally kernel-replayed by \texttt{lean4checker}~\cite{lean4checker_2024}. The Truth Gate in \texttt{Semantics.lean} locks an independent transcription \texttt{paper\_claim} of Theorem~\ref{thm:audit} and proves a non-trivial equivalence \texttt{intended\_correspondence : formal\_claim \ensuremath{\leftrightarrow} paper\_claim}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
