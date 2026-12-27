@@ -6,6 +6,7 @@
 [![Citation Check](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-A6CE39.svg)](https://orcid.org/0009-0006-7068-3718)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25686806.svg)](https://doi.org/10.5281/zenodo.25686806)
 
 An adversarial, kernel-checked Lean 4 semantic audit of the Birch and Swinnerton-Dyer (BSD) challenge specifications published in `openai/math` Pull Request #11 (commit `5fb5af031f96`, merge commit `0364b3e06d1c3b91010358658966a9ae79491f15`, dated December 25, 2026).
 
@@ -58,7 +59,7 @@ No credentials are required to run any local verification or test. Optional GitH
 
 ## Citation
 
-Zenodo DOI: reserved upon Zenodo deposit (will be stamped in `CITATION.cff`, `README.md`, and `paper/main.tex` upon publication). See `CITATION.cff` for machine-readable metadata.
+Zenodo DOI: [10.5281/zenodo.25686806](https://doi.org/10.5281/zenodo.25686806) (version 1.0.0). See `CITATION.cff` for machine-readable metadata.
 
 ```bibtex
 @software{frohman_openai_bsd_adversarial_audit_2026,
@@ -67,6 +68,7 @@ Zenodo DOI: reserved upon Zenodo deposit (will be stamped in `CITATION.cff`, `RE
   year    = {2026},
   version = {1.0.0},
   url     = {https://github.com/BenFrohman/openai-bsd-adversarial-audit},
-  note    = {ORCID: 0009-0006-7068-3718; Zenodo DOI reserved upon deposit}
+  doi     = {10.5281/zenodo.25686806},
+  note    = {ORCID: 0009-0006-7068-3718; Zenodo DOI: 10.5281/zenodo.25686806}
 }
 ```
