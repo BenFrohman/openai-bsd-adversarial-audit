@@ -6,7 +6,8 @@
 [![Citation Check](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-A6CE39.svg)](https://orcid.org/0009-0006-7068-3718)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25686806.svg)](https://doi.org/10.5281/zenodo.25686806)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735341.svg)](https://doi.org/10.5281/zenodo.25735341)
+[![Kernel certificate](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52425094075)
 
 An adversarial, kernel-checked Lean 4 semantic audit of the Birch and Swinnerton-Dyer (BSD) challenge specifications published in `openai/math` Pull Request #11 (commit `5fb5af031f96`, merge commit `0364b3e06d1c3b91010358658966a9ae79491f15`, dated December 25, 2026).
 
@@ -59,16 +60,17 @@ No credentials are required to run any local verification or test. Optional GitH
 
 ## Citation
 
-Zenodo DOI: [10.5281/zenodo.25686806](https://doi.org/10.5281/zenodo.25686806) (version 1.0.0). See `CITATION.cff` for machine-readable metadata.
+Zenodo DOI: [10.5281/zenodo.25735341](https://doi.org/10.5281/zenodo.25735341) (version 1.0.1). See `CITATION.cff` for machine-readable metadata.
+- **Machine-checked kernel certificate:** [GitHub Actions run 52425094075](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52425094075), artifact `kernel-certificate`, on commit `2987fbc48e967c3d495fdad8dcf601083be6f203`: 20 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, `leanchecker` replay of 6 of 6 modules.
 
 ```bibtex
 @software{frohman_openai_bsd_adversarial_audit_2026,
   author  = {Frohman, Benjamin Stanley},
   title   = {Adversarial Lean 4 Semantic Audit of OpenAI's Christmas Day 2026 Birch and Swinnerton-Dyer Formalizations},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   url     = {https://github.com/BenFrohman/openai-bsd-adversarial-audit},
-  doi     = {10.5281/zenodo.25686806},
-  note    = {ORCID: 0009-0006-7068-3718; Zenodo DOI: 10.5281/zenodo.25686806}
+  doi     = {10.5281/zenodo.25735341},
+  note    = {ORCID: 0009-0006-7068-3718; Zenodo DOI: 10.5281/zenodo.25735341}
 }
 ```

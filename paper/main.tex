@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
+\usepackage{seqsplit}
 \usepackage{booktabs}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -11,8 +12,8 @@
 \title{Adversarial Lean 4 Semantic Audit of OpenAI's Christmas Day 2026 Birch and Swinnerton-Dyer Formalizations}
 \author{Benjamin Stanley Frohman\\
 \small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
-\small Version 1.0.0\\ DOI: \href{https://doi.org/10.5281/zenodo.25686806}{10.5281/zenodo.25686806}}
-\date{December 27, 2026}
+\small Version 1.0.1\\ DOI: \href{https://doi.org/10.5281/zenodo.25735341}{10.5281/zenodo.25735341}}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
@@ -81,6 +82,9 @@ Finally, for the Néron--Tate height pairing~\cite{silverman_aec_2009,cremona_19
 
 \section{Verification and Reproducibility}
 All Lean~4 proofs are checked under \texttt{leanprover/lean4:v4.26.0} with Mathlib~\texttt{v4.26.0}, verified by \texttt{\#print axioms} to depend solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and externally kernel-replayed by \texttt{lean4checker}~\cite{lean4checker_2024}. The Truth Gate in \texttt{Semantics.lean} locks an independent transcription \texttt{paper\_claim} of Theorem~\ref{thm:audit} and proves a non-trivial equivalence \texttt{intended\_correspondence : formal\_claim \ensuremath{\leftrightarrow} paper\_claim}.
+
+\paragraph{Machine-checked certificate.}
+The Lean~4 development in this repository is certified by a machine-written GitHub Actions kernel certificate produced on commit \texttt{\seqsplit{2987fbc48e967c3d495fdad8dcf601083be6f203}}: run \href{https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52425094075}{52425094075}, artifact \texttt{kernel-certificate}. The certificate records 20 theorems, 0 \texttt{sorry}, dependence only on the axiom set $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (or on no axioms), and \texttt{leanchecker} replay of 6 of 6 modules with 0 failures. The follow-up commit that adds this paragraph and the version 1.0.1 citation metadata changes only the paper, the citation metadata, and the paper-hash pins of the Truth Gate lock; it changes no Lean theorem or proof.
 
 \bibliographystyle{plain}
 \bibliography{references}
