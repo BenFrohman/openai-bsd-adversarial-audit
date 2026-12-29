@@ -7,7 +7,7 @@
     "commit_sha": "0364b3e06d1c3b91010358658966a9ae79491f15"
   },
   "paper_path": "paper/main.tex",
-  "paper_sha256": "d2a3cc5c521949ae1e9e90d86558174e0b228c6dc4c78fb09a83dcf1fdfc9217",
+  "paper_sha256": "7b2b5c7026e70df74b838ddc468cb16acbcdc18f0d93927766d0fdbca039e622",
   "formal_claim_sha256": "96163bd85b75f7c404c601645555b783114e552eaff2881d0c7978cc87851404",
   "paper_claim_sha256": "2a2f353a52bcab9259c028d486c081304c29b06c90cf38c262567cb81756272d",
   "toolchain": "leanprover/lean4:v4.26.0",

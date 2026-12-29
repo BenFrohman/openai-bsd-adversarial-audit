@@ -7,7 +7,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-A6CE39.svg)](https://orcid.org/0009-0006-7068-3718)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735341.svg)](https://doi.org/10.5281/zenodo.25735341)
-[![Kernel certificate](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52432197486)
+[![Kernel certificate](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52439403447)
 
 An adversarial, kernel-checked Lean 4 semantic audit of the Birch and Swinnerton-Dyer (BSD) challenge specifications published in `openai/math` Pull Request #11 (commit `5fb5af031f96`, merge commit `0364b3e06d1c3b91010358658966a9ae79491f15`, dated December 25, 2026).
 
@@ -61,7 +61,7 @@ No credentials are required to run any local verification or test. Optional GitH
 ## Citation
 
 Zenodo DOI: [10.5281/zenodo.25735341](https://doi.org/10.5281/zenodo.25735341) (version 1.0.1). See `CITATION.cff` for machine-readable metadata.
-- **Machine-checked kernel certificate:** [GitHub Actions run 52432197486](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52432197486), artifact `kernel-certificate`, on commit `efbee0893e2ab5d741ac897a8e83af9b91e3959e`: 20 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, stock `lean4checker` replay, replay-coverage gate 6 of 6 source modules replayed (PASS).
+- **Machine-checked kernel certificate:** [GitHub Actions run 52439403447](https://github.com/BenFrohman/openai-bsd-adversarial-audit/actions/runs/52439403447), artifact `kernel-certificate`, on commit `05cd6f3e2e38449831f5b6f52168b55ce63cf847`: 20 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, stock `lean4checker` replay, replay-coverage gate 6 of 6 source modules replayed (PASS).
 
 ```bibtex
 @software{frohman_openai_bsd_adversarial_audit_2026,

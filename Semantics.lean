@@ -32,7 +32,7 @@ def formal_claim : Prop :=
 Independent literal transcription of Theorem 2.1 from `paper/main.tex`.
 
 - Source file: `paper/main.tex`
-- Source SHA-256: `d2a3cc5c521949ae1e9e90d86558174e0b228c6dc4c78fb09a83dcf1fdfc9217`
+- Source SHA-256: `7b2b5c7026e70df74b838ddc468cb16acbcdc18f0d93927766d0fdbca039e622`
 - Location: Section 2, Theorem 2.1 (Adversarial Audit Bundle for OpenAI Dec 25, 2026 BSD Specifications)
 - Verbatim English quote:
   "For the continuation predicates, real-period integrals, and height pairings extracted verbatim from openai/math commit 0364b3e06d1c3b91010358658966a9ae79491f15: (1) Any two entire functions on C agreeing with a given function on Re(s) > 3/2 are equal everywhere on C. (2) Any two functions analytic on {s in C | Re(s) > 1 or s = 1} and agreeing on Re(s) > 3/2 have identical analytic order at s = 1 and identical iterated derivatives of all orders at s = 1. (3) For every entire function F : C -> C, there exists L : C -> C analytic on {s in C | Re(s) > 1 or s = 1} and agreeing with F on Re(s) > 3/2 that is discontinuous at s = 1/2, not differentiable on C, and not meromorphic on C. (4) For every entire function F : C -> C, there exists L : C -> C meromorphic on C and agreeing with F on Re(s) > 3/2 such that L != F and L is not differentiable on C. (5) For every real Weierstrass curve W over R, the fiber-sum real period omegaIntegral equals the square-root period realPeriod. (6) On any additive abelian group M, any two symmetric Z-bilinear forms whose diagonals realize the limit lim_{n -> infty} 4^{-n} h(2^n P) are equal."
