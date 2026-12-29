@@ -7,10 +7,10 @@ authors:
     given-names: "Benjamin Stanley"
     orcid: "https://orcid.org/0009-0006-7068-3718"
 repository-code: "https://github.com/BenFrohman/openai-bsd-adversarial-audit"
-doi: "10.5281/zenodo.25686806"
+doi: "10.5281/zenodo.25735341"
 license: Apache-2.0
-version: "1.0.0"
-date-released: "2026-12-27"
+version: "1.0.1"
+date-released: "2026-12-28"
 keywords:
   - Lean 4
   - Birch and Swinnerton-Dyer conjecture
